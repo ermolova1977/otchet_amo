@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дашборд Застройщика — amoCRM</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🏗️</div>
+      <div>
+        <h1>Дашборд продаж</h1>
+        <p class="subtitle">Контакты amoCRM · аналитика для Застройщика</p>
+      </div>
+    </div>
+    <div class="period" id="period">—</div>
+  </header>
+
+  <main class="wrap">
+    <!-- KPI -->
+    <section class="kpi-grid" id="kpi"></section>
+
+    <!-- Charts -->
+    <section class="grid">
+      <div class="card span-2">
+        <h3>Новые контакты по дням</h3>
+        <canvas id="chartByDay"></canvas>
+      </div>
+      <div class="card">
+        <h3>Контакты по менеджерам</h3>
+        <canvas id="chartByManager"></canvas>
+      </div>
+
+      <div class="card">
+        <h3>Источники лидов</h3>
+        <canvas id="chartBySource"></canvas>
+      </div>
+      <div class="card">
+        <h3>Конверсия в сделку</h3>
+        <canvas id="chartDeal"></canvas>
+      </div>
+      <div class="card">
+        <h3>Тип лида</h3>
+        <canvas id="chartLeadType"></canvas>
+      </div>
+
+      <div class="card">
+        <h3>Заполненность телефонов</h3>
+        <canvas id="chartPhone"></canvas>
+      </div>
+      <div class="card">
+        <h3>Кто создал контакты</h3>
+        <canvas id="chartCreator"></canvas>
+      </div>
+      <div class="card">
+        <h3>Активность менеджеров (изменения)</h3>
+        <canvas id="chartEditor"></canvas>
+      </div>
+    </section>
+
+    <footer class="foot">Обновлено из выгрузки amoCRM · данные считаются на лету</footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
