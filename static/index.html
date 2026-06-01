@@ -15,55 +15,42 @@
       <div class="logo">🏗️</div>
       <div>
         <h1>Дашборд продаж</h1>
-        <p class="subtitle">Контакты amoCRM · аналитика для Застройщика</p>
+        <p class="subtitle">Аналитика amoCRM для Застройщика</p>
       </div>
     </div>
     <div class="period" id="period">—</div>
   </header>
 
+  <nav class="tabs">
+    <button class="tab active" data-tab="contacts">👥 Контакты</button>
+    <button class="tab" data-tab="deals">🤝 Сделки</button>
+  </nav>
+
   <main class="wrap">
+    <!-- Панель загрузки -->
+    <section class="uploadbar">
+      <div class="upload-info">
+        <span id="dataset-label">Контакты</span>
+        <span class="status" id="data-status">данные не загружены</span>
+      </div>
+      <label class="btn-upload">
+        ⬆️ Загрузить Excel
+        <input type="file" id="file-input" accept=".xlsx,.xls" hidden />
+      </label>
+    </section>
+
+    <div id="empty-hint" class="empty-hint" hidden>
+      Данные ещё не загружены. Нажмите «Загрузить Excel» и выберите выгрузку из amoCRM
+      (<span id="empty-which">контакты</span>).
+    </div>
+
     <!-- KPI -->
     <section class="kpi-grid" id="kpi"></section>
 
     <!-- Charts -->
-    <section class="grid">
-      <div class="card span-2">
-        <h3>Новые контакты по дням</h3>
-        <canvas id="chartByDay"></canvas>
-      </div>
-      <div class="card">
-        <h3>Контакты по менеджерам</h3>
-        <canvas id="chartByManager"></canvas>
-      </div>
+    <section class="grid" id="charts"></section>
 
-      <div class="card">
-        <h3>Источники лидов</h3>
-        <canvas id="chartBySource"></canvas>
-      </div>
-      <div class="card">
-        <h3>Конверсия в сделку</h3>
-        <canvas id="chartDeal"></canvas>
-      </div>
-      <div class="card">
-        <h3>Тип лида</h3>
-        <canvas id="chartLeadType"></canvas>
-      </div>
-
-      <div class="card">
-        <h3>Заполненность телефонов</h3>
-        <canvas id="chartPhone"></canvas>
-      </div>
-      <div class="card">
-        <h3>Кто создал контакты</h3>
-        <canvas id="chartCreator"></canvas>
-      </div>
-      <div class="card">
-        <h3>Активность менеджеров (изменения)</h3>
-        <canvas id="chartEditor"></canvas>
-      </div>
-    </section>
-
-    <footer class="foot">Обновлено из выгрузки amoCRM · данные считаются на лету</footer>
+    <footer class="foot">Данные считаются на лету из загруженной выгрузки amoCRM</footer>
   </main>
 
   <script src="/static/app.js"></script>
